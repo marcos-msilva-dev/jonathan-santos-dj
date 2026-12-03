@@ -1,0 +1,6 @@
+﻿assets/source-images/
+.review/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

@@ -1,0 +1,394 @@
+(() => {
+  'use strict';
+
+  const $ = (selector, context = document) => context.querySelector(selector);
+  const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const body = document.body;
+  const header = $('[data-header]');
+  const scrollProgress = $('[data-scroll-progress]');
+  const heroImage = $('.hero-media img');
+  const whatsappFloat = $('.whatsapp-float');
+
+  /* ----------------------------------------------------------
+     Ano no rodapé
+     ---------------------------------------------------------- */
+  $$('[data-year]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ----------------------------------------------------------
+     Cabeçalho, progresso e botão flutuante
+     ---------------------------------------------------------- */
+  let contactVisible = false;
+  const contactSection = $('#contato');
+
+  if (contactSection && 'IntersectionObserver' in window) {
+    const contactObserver = new IntersectionObserver(
+      (entries) => {
+        contactVisible = entries.some((entry) => entry.isIntersecting);
+        updateFloatingButton();
+      },
+      { rootMargin: '0px 0px -20% 0px', threshold: 0.02 }
+    );
+    contactObserver.observe(contactSection);
+  }
+
+  function updateFloatingButton() {
+    if (!whatsappFloat) return;
+    const shouldShow = window.scrollY > window.innerHeight * 0.55 && !contactVisible;
+    whatsappFloat.classList.toggle('is-visible', shouldShow);
+  }
+
+  let scrollTicking = false;
+
+  function updateOnScroll() {
+    const y = window.scrollY;
+
+    if (header) {
+      header.classList.toggle('is-scrolled', y > 24);
+    }
+
+    if (scrollProgress) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(Math.max(y / scrollable, 0), 1) : 0;
+      scrollProgress.style.setProperty('--progress', progress.toFixed(4));
+    }
+
+    updateFloatingButton();
+
+    if (heroImage && !prefersReducedMotion.matches && window.innerWidth >= 900) {
+      const shift = Math.min(y * 0.05, 36);
+      heroImage.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0) scale(1.025)`;
+    } else if (heroImage) {
+      heroImage.style.transform = '';
+    }
+
+    scrollTicking = false;
+  }
+
+  function requestScrollUpdate() {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateOnScroll);
+      scrollTicking = true;
+    }
+  }
+
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollUpdate, { passive: true });
+  updateOnScroll();
+
+  /* ----------------------------------------------------------
+     Menu móvel
+     ---------------------------------------------------------- */
+  const menu = $('#mobile-menu');
+  const menuToggle = $('.menu-toggle');
+  const menuLabel = $('[data-menu-label]');
+  const menuLinks = menu ? $$('a, button', menu) : [];
+  let lastFocusedElement = null;
+
+  function isMenuOpen() {
+    return body.classList.contains('menu-open');
+  }
+
+  function setMenu(open) {
+    if (!menu || !menuToggle || open === isMenuOpen()) return;
+
+    body.classList.toggle('menu-open', open);
+    menu.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menu.setAttribute('aria-hidden', String(!open));
+
+    if (menuLabel) {
+      menuLabel.textContent = open ? 'Fechar' : 'Menu';
+    }
+
+    if (open) {
+      lastFocusedElement = document.activeElement;
+      menu.removeAttribute('inert');
+      window.setTimeout(() => {
+        if (menuLinks[0]) menuLinks[0].focus();
+      }, 120);
+    } else {
+      menu.setAttribute('inert', '');
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+  }
+
+  if (menuToggle && menu) {
+    menuToggle.addEventListener('click', () => {
+      setMenu(!isMenuOpen());
+    });
+
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        setMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!isMenuOpen()) return;
+
+      if (event.key === 'Escape') {
+        setMenu(false);
+        menuToggle.focus();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusables = [menuToggle, ...menuLinks].filter(
+        (el) => el && !el.hasAttribute('disabled') && el.offsetParent !== null
+      );
+
+      if (!focusables.length) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || !focusables.includes(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !focusables.includes(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 960 && isMenuOpen()) {
+        setMenu(false);
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Link ativo na navegação
+     ---------------------------------------------------------- */
+  const desktopLinks = $$('.nav-desktop a');
+  const trackedSections = desktopLinks
+    .map((link) => {
+      const target = link.getAttribute('href');
+      return target && target.startsWith('#') ? document.querySelector(target) : null;
+    })
+    .filter(Boolean);
+
+  if (desktopLinks.length && trackedSections.length && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          desktopLinks.forEach((link) => {
+            const isCurrent = link.getAttribute('href') === `#${entry.target.id}`;
+            if (isCurrent) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        });
+      },
+      { rootMargin: '-38% 0px -54% 0px', threshold: 0 }
+    );
+
+    trackedSections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  /* ----------------------------------------------------------
+     Revelações no scroll
+     ---------------------------------------------------------- */
+  const revealElements = $$('[data-reveal]');
+
+  if (prefersReducedMotion.matches) {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  } else if ('IntersectionObserver' in window) {
+    revealElements.forEach((el) => {
+      const parent = el.parentElement;
+      if (!parent) return;
+      const siblings = Array.from(parent.children).filter((child) =>
+        child.hasAttribute('data-reveal')
+      );
+      const index = siblings.indexOf(el);
+      if (index > 0) {
+        el.style.setProperty('--delay', `${Math.min(index * 70, 350)}ms`);
+      }
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ----------------------------------------------------------
+     Galeria — carregamento ao se aproximar da seção
+     ---------------------------------------------------------- */
+  const gallerySection = $('.section--gallery');
+  const galleryImages = $$('.gallery img');
+
+  if (gallerySection && galleryImages.length) {
+    const loadGallery = () => {
+      galleryImages.forEach((img) => {
+        img.loading = 'eager';
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const galleryObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            loadGallery();
+            observer.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '700px 0px' }
+      );
+      galleryObserver.observe(gallerySection);
+    } else {
+      loadGallery();
+    }
+  }
+
+  /* ----------------------------------------------------------
+     Inclinação sutil dos cards (apenas ponteiro fino)
+     ---------------------------------------------------------- */
+  const canTilt =
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !prefersReducedMotion.matches;
+
+  if (canTilt) {
+    $$('[data-tilt]').forEach((card) => {
+      let bounds = null;
+
+      const reset = () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        bounds = null;
+      };
+
+      card.addEventListener('pointerenter', () => {
+        bounds = card.getBoundingClientRect();
+      });
+
+      card.addEventListener('pointermove', (event) => {
+        if (!bounds) bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        const rotateX = (0.5 - y) * 2.4;
+        const rotateY = (x - 0.5) * 2.4;
+        card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+      });
+
+      card.addEventListener('pointerleave', reset);
+      card.addEventListener('pointercancel', reset);
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Formulário — encaminha para o WhatsApp
+     ---------------------------------------------------------- */
+  const form = $('#contact-form');
+  const formStatus = $('#form-status');
+  const dateInput = $('#data');
+  const whatsappNumber = '5565984153104';
+
+  if (dateInput) {
+    const now = new Date();
+    const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 10);
+    dateInput.min = localToday;
+  }
+
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      form.querySelectorAll('[required]').forEach((field) => {
+        if (!field.value.trim()) {
+          field.setAttribute('aria-invalid', 'true');
+        } else {
+          field.removeAttribute('aria-invalid');
+        }
+      });
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('nome') || '').trim();
+      const eventType = String(data.get('tipo') || '').trim();
+      const eventDate = String(data.get('data') || '').trim();
+      const packageChoice = String(data.get('pacote') || 'Ainda não sei').trim();
+      const details = String(data.get('mensagem') || '').trim();
+
+      let message = `Olá, Jonathan! Meu nome é ${name}.\n\nGostaria de consultar a disponibilidade para ${eventType.toLowerCase()}.`;
+
+      if (eventDate) {
+        const formattedDate = eventDate.split('-').reverse().join('/');
+        message += ` A data prevista é ${formattedDate}.`;
+      }
+
+      message += `\n\nPacote de interesse: ${packageChoice}.`;
+
+      if (details) {
+        message += `\n\nSobre o evento: ${details}`;
+      }
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+      if (formStatus) {
+        formStatus.textContent = 'Abrindo o WhatsApp com sua mensagem...';
+      }
+
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+
+      if (formStatus) {
+        window.setTimeout(() => {
+          formStatus.innerHTML = `Se o WhatsApp não abrir, <a href="${url}" target="_blank" rel="noopener noreferrer">clique aqui para continuar</a>.`;
+        }, 1200);
+      }
+    });
+
+    form.addEventListener('input', (event) => {
+      const field = event.target;
+      if (field.matches('input, select, textarea')) {
+        field.removeAttribute('aria-invalid');
+      }
+    });
+
+    form.addEventListener('change', (event) => {
+      const field = event.target;
+      if (field.matches('input, select, textarea')) {
+        field.removeAttribute('aria-invalid');
+      }
+    });
+  }
+})();
