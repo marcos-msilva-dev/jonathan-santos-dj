@@ -2856,6 +2856,19 @@ section[id] {
     display: none;
   }
 
+  .site-header.is-scrolled {
+    padding: 4px 0;
+  }
+
+  .site-header.is-scrolled .brand img {
+    width: 88px;
+  }
+
+  .site-header.is-scrolled .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   .menu-toggle {
     display: flex;
   }
