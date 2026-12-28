@@ -414,6 +414,14 @@
     window.addEventListener('resize', equalizeTierCards, { passive: true });
   }
 
+  $$('.pack-card__more, .tier-card__details').forEach((details) => {
+    const card = details.closest('.pack-card, .tier-card');
+    if (!card) return;
+    const syncExpandedState = () => card.classList.toggle('is-expanded', details.open);
+    syncExpandedState();
+    details.addEventListener('toggle', syncExpandedState);
+  });
+
   $$('[data-addon-gallery]').forEach((card) => {
     const photos = $$('.addon-card__photo', card);
     const counter = $('.addon-card__counter', card);

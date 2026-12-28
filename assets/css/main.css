@@ -3260,6 +3260,12 @@ body.lightbox-open {
     aspect-ratio: 16 / 8;
   }
 
+  .pack-card.is-expanded,
+  .tier-card.is-expanded {
+    position: relative;
+    top: auto;
+  }
+
   .pack-card__body,
   .tier-card__body,
   .addon-card__body {
@@ -3407,6 +3413,13 @@ body.lightbox-open {
 }
 
 @media (max-width: 600px) {
+  .pack-card,
+  .tier-card,
+  .addon-card {
+    position: relative;
+    top: auto;
+  }
+
   .pack-card__media {
     aspect-ratio: 4 / 3;
   }
