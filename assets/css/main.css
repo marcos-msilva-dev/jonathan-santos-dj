@@ -1950,7 +1950,7 @@ section[id] {
    ============================================================ */
 
 .section--gallery {
-  overflow: hidden;
+  overflow: clip;
   padding-bottom: 0;
   background: var(--ink);
   color: var(--bone);
@@ -2056,6 +2056,185 @@ section[id] {
 .gallery__item:hover img {
   transform: scale(1.045);
   filter: saturate(1.05) contrast(1.02);
+}
+
+/* Fotos instantâneas — prova social */
+
+.photo-wall {
+  position: relative;
+  padding: 12px 0 var(--section-py);
+  isolation: isolate;
+}
+
+.photo-wall::before {
+  content: '';
+  position: absolute;
+  inset: 0 -10vw;
+  z-index: -1;
+  opacity: 0.42;
+  background-image: radial-gradient(rgba(241, 236, 227, 0.14) 0.7px, transparent 0.7px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  pointer-events: none;
+}
+
+.photo-wall__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 46px);
+  align-items: start;
+  perspective: 1600px;
+}
+
+.instant-photo {
+  --photo-rotation: 0deg;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(9px, 1vw, 14px) clamp(9px, 1vw, 14px) clamp(38px, 4vw, 58px);
+  border: 1px solid rgba(10, 10, 11, 0.08);
+  background: #fff;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: rotate(var(--photo-rotation));
+  transform-origin: center 80%;
+  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+}
+
+.instant-photo:nth-child(4n + 1) {
+  --photo-rotation: -2.4deg;
+  margin-top: 18px;
+}
+
+.instant-photo:nth-child(4n + 2) {
+  --photo-rotation: 1.8deg;
+}
+
+.instant-photo:nth-child(4n + 3) {
+  --photo-rotation: -1.2deg;
+  margin-top: 36px;
+}
+
+.instant-photo:nth-child(4n) {
+  --photo-rotation: 2.8deg;
+  margin-top: 8px;
+}
+
+.instant-photo picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #111114;
+}
+
+.instant-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: saturate(0.9) contrast(1.04);
+  transition: transform 0.9s var(--ease), filter 0.6s var(--ease);
+}
+
+.instant-photo::after {
+  content: '';
+  position: absolute;
+  right: 18%;
+  bottom: clamp(13px, 1.5vw, 22px);
+  left: 18%;
+  height: 1px;
+  background: rgba(10, 10, 11, 0.08);
+}
+
+.js .instant-photo[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 70px, 0) rotate(var(--photo-rotation));
+  transition: opacity 0.8s var(--ease), transform 0.9s var(--ease), box-shadow 0.7s var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+
+.js .instant-photo[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(var(--photo-rotation));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .instant-photo:hover {
+    z-index: 2;
+    transform: translateY(-14px) rotate(0deg) scale(1.035);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.34), 0 3px 6px rgba(0, 0, 0, 0.12);
+  }
+
+.instant-photo:hover img {
+    transform: scale(1.035);
+    filter: saturate(1.04) contrast(1.04);
+  }
+}
+
+/* Pilha de fotos controlada pelo scroll */
+
+.photo-wall {
+  height: 1800vh;
+  padding: 0;
+}
+
+.photo-wall::before {
+  position: fixed;
+  inset: 0;
+  opacity: 0.24;
+}
+
+.photo-wall__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  place-items: center;
+  overflow: hidden;
+}
+
+.instant-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(230px, 29vw, 430px);
+  margin: 0 !important;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(0.78);
+  will-change: transform, opacity;
+}
+
+.instant-photo:nth-child(4n + 1),
+.instant-photo:nth-child(4n + 2),
+.instant-photo:nth-child(4n + 3),
+.instant-photo:nth-child(4n) {
+  --photo-rotation: 0deg;
+}
+
+.photo-wall--static {
+  height: auto;
+}
+
+.photo-wall--static .photo-wall__stage {
+  position: relative;
+  height: 100svh;
+}
+
+@media (max-width: 899px) {
+  .photo-wall {
+    height: 1800vh;
+  }
+
+  .photo-wall__stage {
+    min-height: 500px;
+  }
+
+  .instant-photo {
+    width: min(78vw, 340px);
+    padding: 8px 8px 34px;
+  }
 }
 
 /* ============================================================
@@ -2913,6 +3092,104 @@ section[id] {
     font-size: 0.7rem;
   }
 
+  /* No celular, os cards formam um deck: o próximo passa por cima do anterior. */
+  .pack-features,
+  .pack-tier__grid,
+  .addons__grid {
+    display: block;
+  }
+
+  .pack-card,
+  .tier-card,
+  .addon-card {
+    position: sticky;
+    top: 82px;
+    margin-bottom: 22px;
+    transform: none;
+    box-shadow: 0 18px 44px rgba(10, 10, 11, 0.16);
+  }
+
+  .pack-features .pack-card:nth-child(1),
+  .pack-tier__grid .tier-card:nth-child(1),
+  .addons__grid .addon-card:nth-child(1) {
+    z-index: 1;
+  }
+
+  .pack-features .pack-card:nth-child(2),
+  .pack-tier__grid .tier-card:nth-child(2),
+  .addons__grid .addon-card:nth-child(2) {
+    z-index: 2;
+  }
+
+  .pack-tier__grid .tier-card:nth-child(3),
+  .addons__grid .addon-card:nth-child(3) {
+    z-index: 3;
+  }
+
+  .addons__grid .addon-card:nth-child(4) {
+    z-index: 4;
+  }
+
+  .pack-card__media {
+    aspect-ratio: 16 / 7;
+  }
+
+  .tier-card__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .addon-card__media {
+    aspect-ratio: 16 / 8;
+  }
+
+  .pack-card__body,
+  .tier-card__body,
+  .addon-card__body {
+    padding: 20px;
+  }
+
+  .pack-card__text,
+  .addon-card__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .pack-card__more {
+    margin-top: 16px;
+    border-top: 1px solid var(--line-ink);
+  }
+
+  .pack-card__more summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pack-card__more summary::after {
+    content: '+';
+    font-size: 1.2rem;
+  }
+
+  .pack-card__more[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .pack-card__more .pack-card__details {
+    margin-top: 0;
+  }
+
+  .pack-card__footer {
+    padding-top: 18px;
+  }
+
   .gallery-head {
     align-items: start;
     flex-direction: column;
@@ -2921,6 +3198,28 @@ section[id] {
 
   .gallery-social {
     margin-bottom: 0;
+  }
+
+  .photo-wall {
+    padding-top: 0;
+  }
+
+  .photo-wall__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+
+  .instant-photo {
+    padding: 7px 7px 30px;
+  }
+
+  .instant-photo:nth-child(4n + 1),
+  .instant-photo:nth-child(4n + 3) {
+    margin-top: 12px;
+  }
+
+  .instant-photo::after {
+    bottom: 11px;
   }
 
   .gallery__item {
@@ -3046,6 +3345,12 @@ section[id] {
     opacity: 1;
     transform: none;
     clip-path: none;
+  }
+
+  .js .instant-photo[data-reveal],
+  .js .instant-photo[data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
   }
 
   .js .hero-title__line > span {

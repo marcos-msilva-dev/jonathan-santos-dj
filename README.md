@@ -36,7 +36,7 @@ Nenhum preço é publicado: valores e disponibilidade ficam sempre **sob consult
 
 - As imagens originais foram copiadas para `assets/source-images/` (exceto a pasta `Contrato`).
 - As versões usadas no site estão otimizadas em WebP/JPEG dentro de `assets/img/`, com `srcset`, `sizes`, dimensões explícitas e carregamento adequado.
-- A galeria usa as melhores fotos de evento disponíveis no repositório; capturas de tela de “Prova social” não foram usadas para preservar a privacidade de terceiros e evitar textos fora de contexto.
+- A galeria “A noite em movimento.” usa as 24 fotos reais da pasta `Jonathan DJ imagens/Prova social`, otimizadas em WebP/JPEG e apresentadas como uma sequência de fotos instantâneas controlada pelo scroll.
 - **Atenção:** `assets/source-images/` tem cerca de 55 MB. Não é necessário enviar essa pasta para produção; ela fica no projeto como cópia de trabalho e referência.
 
 ## Estrutura
@@ -83,7 +83,7 @@ Abra a pasta do projeto no VS Code e use **Go Live** (Live Server). Como alterna
 - Confirmar a política de valores: manter “sob consulta” ou publicar valores a partir de X.
 - Confirmar cidade/região de atendimento e se há deslocamento incluso.
 - Validar se os dois pacotes continuam com 6 horas e as especificações atuais.
-- Autorizar (ou não) o uso de depoimentos e capturas de “Prova social”; por segurança, não foram publicados.
+- Validar visualmente a nova sequência de fotos da “Prova social” no Live Server.
 - Enviar logo em vetor (SVG/PDF), se existir, para substituir o PNG atual.
 - Definir domínio, e-mail profissional e política de privacidade/LGPD, caso o formulário passe a ter backend.
 - Substituir ou complementar a galeria com fotos e vídeos novos em alta resolução, se o cliente tiver.

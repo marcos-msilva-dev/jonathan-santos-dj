@@ -239,7 +239,7 @@
      Galeria — carregamento ao se aproximar da seção
      ---------------------------------------------------------- */
   const gallerySection = $('.section--gallery');
-  const galleryImages = $$('.gallery img');
+   const galleryImages = $$('.photo-wall img');
 
   if (gallerySection && galleryImages.length) {
     const loadGallery = () => {
@@ -262,6 +262,77 @@
       galleryObserver.observe(gallerySection);
     } else {
       loadGallery();
+    }
+  }
+
+  /* Prova social — fotos lançadas para a tela durante o scroll */
+  const photoWall = $('.photo-wall');
+  const stackStage = $('.photo-wall__stage', photoWall);
+  const stackPhotos = $$('.instant-photo', photoWall);
+
+  if (photoWall && stackStage && stackPhotos.length) {
+    const reduced = prefersReducedMotion.matches;
+    const startAngles = [-30, 25, -22, 32, -18, 28];
+    const directions = [-1, 1, -1, 1, -1, 1];
+    let frame = null;
+
+    const setHeight = () => {
+      if (reduced) return;
+      const step = window.innerWidth < 700 ? 0.48 : 0.4;
+      photoWall.style.height = `${window.innerHeight * (1 + (stackPhotos.length - 1) * step)}px`;
+    };
+
+    const renderStack = () => {
+      frame = null;
+      if (reduced) return;
+
+      const travel = Math.max(1, photoWall.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -photoWall.getBoundingClientRect().top / travel));
+      const sequence = progress * stackPhotos.length;
+      const mobile = window.innerWidth < 700;
+
+      stackPhotos.forEach((photo, index) => {
+        const distance = sequence - index;
+        const entered = Math.max(0, Math.min(1, distance));
+        const ease = entered * entered * (3 - 2 * entered);
+        const direction = directions[index % directions.length];
+        const startX = direction * (window.innerWidth * 1.05 + (index % 3) * 32);
+        const startY = ((index % 3) - 1) * window.innerHeight * 0.34;
+        const finalX = ((index % 5) - 2) * (mobile ? 2 : 5);
+        const finalY = (((index * 3) % 5) - 2) * (mobile ? 2 : 4);
+        const startRotation = startAngles[index % startAngles.length];
+        const finalRotation = ((index % 5) - 2) * (mobile ? 0.6 : 1.2);
+        const x = startX + (finalX - startX) * ease;
+        const y = startY + (finalY - startY) * ease;
+        const rotation = startRotation + (finalRotation - startRotation) * ease;
+
+        photo.style.zIndex = `${index + 1}`;
+        photo.style.opacity = `${ease}`;
+        photo.style.transform =
+          `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), 0) rotate(${rotation}deg) scale(${0.78 + ease * 0.22})`;
+      });
+    };
+
+    const requestStackRender = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(renderStack);
+    };
+
+    setHeight();
+    if (reduced) {
+      photoWall.classList.add('photo-wall--static');
+      stackPhotos.forEach((photo, index) => {
+        photo.style.opacity = '1';
+        photo.style.zIndex = `${index + 1}`;
+        photo.style.transform = `translate3d(calc(-50% + ${(index % 5) - 2}px), calc(-50% + ${((index * 3) % 5) - 2}px), 0) rotate(${((index % 5) - 2) * 0.7}deg)`;
+      });
+    } else {
+      window.addEventListener('scroll', requestStackRender, { passive: true });
+      window.addEventListener('resize', () => {
+        setHeight();
+        requestStackRender();
+      }, { passive: true });
+      requestStackRender();
     }
   }
 
@@ -305,6 +376,21 @@
      Adicionais — troca de fotos (toque, clique e hover)
      ---------------------------------------------------------- */
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Mantém os cards principais completos no desktop e compactos no celular. */
+  const packDetails = $$('.pack-card__more');
+  if (packDetails.length) {
+    const syncPackDetails = (event) => {
+      const compact = event ? event.matches : window.matchMedia('(max-width: 899px)').matches;
+      packDetails.forEach((details) => {
+        if (compact) details.removeAttribute('open');
+        else details.setAttribute('open', '');
+      });
+    };
+    const compactQuery = window.matchMedia('(max-width: 899px)');
+    syncPackDetails(compactQuery);
+    compactQuery.addEventListener?.('change', syncPackDetails);
+  }
 
   $$('[data-addon-gallery]').forEach((card) => {
     const photos = $$('.addon-card__photo', card);

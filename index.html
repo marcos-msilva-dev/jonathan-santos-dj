@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=2">
+  <link rel="stylesheet" href="assets/css/main.css?v=5">
 
   <script>document.documentElement.classList.replace('no-js','js');</script>
 
@@ -286,13 +286,6 @@
       </div>
     </section>
 
-    <div class="good-vibes" aria-hidden="true">
-      <div class="good-vibes__track">
-        <span>Good vibes <b>✦</b> Good vibes <b>✦</b> Good vibes <b>✦</b></span>
-        <span>Good vibes <b>✦</b> Good vibes <b>✦</b> Good vibes <b>✦</b></span>
-      </div>
-    </div>
-
     <section class="section section--packages" id="pacotes" aria-labelledby="pacotes-title">
       <div class="wrap">
         <div class="packages-head">
@@ -304,7 +297,7 @@
         </div>
 
         <div class="pack-features">
-          <article class="pack-card pack-card--light" data-reveal data-tilt>
+          <article class="pack-card pack-card--light" data-reveal data-tilt data-deck>
             <figure class="pack-card__media">
               <picture>
                   <source type="image/webp" srcset="assets/img/pack-01-640.webp 640w, assets/img/pack-01-1265.webp 1265w" sizes="(min-width: 900px) 46vw, 100vw">
@@ -317,21 +310,24 @@
               <p class="pack-card__kicker">Pacote 01</p>
               <h3 class="pack-card__title">A vibe perfeita para seu evento.</h3>
               <p class="pack-card__text">A vibe perfeita para seu evento com um DJ profissional e som de qualidade! Estrutura completa com caixas de 15 polegadas + subwoofers, mesa de som, microfone e bancada personalizada.</p>
-              <div class="pack-card__details">
-                <div>
-                  <h4 class="pack-card__label">Estrutura</h4>
-                  <ul class="pack-card__list">
+              <details class="pack-card__more" open>
+                <summary>Ver estrutura</summary>
+                <div class="pack-card__details">
+                  <div>
+                    <h4 class="pack-card__label">Estrutura</h4>
+                    <ul class="pack-card__list">
                     <li>Caixas de 15 polegadas + subwoofers</li>
                     <li>Mesa de som</li>
                     <li>Microfone</li>
                     <li>Bancada personalizada</li>
-                  </ul>
-                </div>
+                    </ul>
+                  </div>
                 <div class="pack-card__ideal">
                   <h4 class="pack-card__label">Ideal para</h4>
                   <p>Festas, aniversários e eventos sociais.</p>
                 </div>
-              </div>
+                </div>
+              </details>
               <div class="pack-card__footer">
                 <span class="pack-card__price">Valores e disponibilidade sob consulta</span>
                 <a class="btn btn--dark btn--wide" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20no%20Pacote%2001.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
@@ -343,35 +339,38 @@
               </div>
             </div>
           </article>
-          <article class="pack-card pack-card--dark" data-reveal data-tilt>
+          <article class="pack-card pack-card--dark" data-reveal data-tilt data-deck>
             <figure class="pack-card__media">
               <picture>
                   <source type="image/webp" srcset="assets/img/pack-03-600.webp 600w, assets/img/pack-03-1123.webp 1123w" sizes="(min-width: 900px) 46vw, 100vw">
                   <img src="assets/img/pack-03-1123.jpg" srcset="assets/img/pack-03-600.jpg 600w, assets/img/pack-03-1123.jpg 1123w" sizes="(min-width: 900px) 46vw, 100vw" alt="Estrutura de som, iluminação e painel de LED para bandas ao vivo" width="1123" height="609" loading="lazy" decoding="async">
                 </picture>
-              <span class="pack-card__index" aria-hidden="true">03</span>
-              <span class="pack-card__badge">Pacote 03</span>
+              <span class="pack-card__index" aria-hidden="true">02</span>
+              <span class="pack-card__badge">Pacote 02</span>
             </figure>
             <div class="pack-card__body">
-              <p class="pack-card__kicker">Pacote 03</p>
+              <p class="pack-card__kicker">Pacote 02</p>
               <h3 class="pack-card__title">Estrutura completa para bandas ao vivo.</h3>
-              <p class="pack-card__text">O Pacote 3 entrega a estrutura completa para bandas ao vivo, unindo sonorização de alta potência, backline completo (bateria, amplificadores e pedestais), estrutura box truss com iluminação profissional, máquinas de fumaça e painel de LED.</p>
-              <div class="pack-card__details">
-                <div>
-                  <h4 class="pack-card__label">Estrutura</h4>
-                  <ul class="pack-card__list">
+              <p class="pack-card__text">O Pacote 02 entrega a estrutura completa para bandas ao vivo, unindo sonorização de alta potência, backline completo (bateria, amplificadores e pedestais), estrutura box truss com iluminação profissional, máquinas de fumaça e painel de LED.</p>
+              <details class="pack-card__more" open>
+                <summary>Ver estrutura</summary>
+                <div class="pack-card__details">
+                  <div>
+                    <h4 class="pack-card__label">Estrutura</h4>
+                    <ul class="pack-card__list">
                     <li>Sonorização de alta potência</li>
                     <li>Backline completo (bateria, amplificadores e pedestais)</li>
                     <li>Estrutura box truss com iluminação profissional</li>
                     <li>Máquinas de fumaça e painel de LED</li>
-                  </ul>
-                </div>
+                    </ul>
+                  </div>
 
-              </div>
+                </div>
+              </details>
               <div class="pack-card__footer">
                 <span class="pack-card__price">Valores e disponibilidade sob consulta</span>
-                <a class="btn btn--accent btn--wide" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20no%20Pacote%2003%20%E2%80%94%20bandas%20ao%20vivo.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
-                  Consultar Pacote 03
+                <a class="btn btn--accent btn--wide" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20no%20Pacote%2002%20%E2%80%94%20bandas%20ao%20vivo.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
+                  Consultar Pacote 02
                   <span class="btn__icon" aria-hidden="true">
                     <svg viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -383,16 +382,16 @@
 
         <div class="pack-tier" data-reveal>
           <div class="pack-tier__head">
-            <p class="pack-tier__kicker">Pacote 02</p>
+            <p class="pack-tier__kicker">Pacote 03</p>
             <h3 class="pack-tier__title">Com até <em>3 opções</em></h3>
             <p class="pack-tier__note">Básico, Plus e Premium. Cada opção tem estrutura própria — abra a composição e solicite seu orçamento.</p>
           </div>
           <div class="pack-tier__grid">
-            <article class="tier-card " data-reveal data-tilt>
+            <article class="tier-card " data-reveal data-tilt data-deck>
               <figure class="tier-card__media">
                 <picture>
                   <source type="image/webp" srcset="assets/img/pack-02-basico-400.webp 400w, assets/img/pack-02-basico-800.webp 800w" sizes="(min-width: 900px) 30vw, 100vw">
-                  <img src="assets/img/pack-02-basico-800.jpg" srcset="assets/img/pack-02-basico-400.jpg 400w, assets/img/pack-02-basico-800.jpg 800w" sizes="(min-width: 900px) 30vw, 100vw" alt="Opção Básica do Pacote 02" width="800" height="800" loading="lazy" decoding="async">
+                  <img src="assets/img/pack-02-basico-800.jpg" srcset="assets/img/pack-02-basico-400.jpg 400w, assets/img/pack-02-basico-800.jpg 800w" sizes="(min-width: 900px) 30vw, 100vw" alt="Opção Básica do Pacote 03" width="800" height="800" loading="lazy" decoding="async">
                 </picture>
                 <span class="tier-card__tag">Opção 01</span>
               </figure>
@@ -416,17 +415,17 @@
                   </ul>
                   <p class="tier-card__differential"><strong>Diferencial:</strong> Uma estrutura elegante e funcional, com iluminação dinâmica que cria efeitos visuais e movimenta o ambiente durante a festa.</p>
                 </details>
-                <a class="tier-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20na%20op%C3%A7%C3%A3o%20B%C3%A1sica%20do%20Pacote%2002.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
+                <a class="tier-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20em%20a%20op%C3%A7%C3%A3o%20B%C3%A1sica%20do%20Pacote%2003.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
                   Solicite seu orçamento
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
               </div>
             </article>
-            <article class="tier-card " data-reveal data-tilt>
+            <article class="tier-card " data-reveal data-tilt data-deck>
               <figure class="tier-card__media">
                 <picture>
                   <source type="image/webp" srcset="assets/img/pack-02-plus-480.webp 480w, assets/img/pack-02-plus-900.webp 900w" sizes="(min-width: 900px) 30vw, 100vw">
-                  <img src="assets/img/pack-02-plus-900.jpg" srcset="assets/img/pack-02-plus-480.jpg 480w, assets/img/pack-02-plus-900.jpg 900w" sizes="(min-width: 900px) 30vw, 100vw" alt="Opção Plus do Pacote 02" width="1254" height="1254" loading="lazy" decoding="async">
+                  <img src="assets/img/pack-02-plus-900.jpg" srcset="assets/img/pack-02-plus-480.jpg 480w, assets/img/pack-02-plus-900.jpg 900w" sizes="(min-width: 900px) 30vw, 100vw" alt="Opção Plus do Pacote 03" width="1254" height="1254" loading="lazy" decoding="async">
                 </picture>
                 <span class="tier-card__tag">Opção 02</span>
               </figure>
@@ -452,17 +451,17 @@
                   </ul>
                   <p class="tier-card__differential"><strong>Diferencial:</strong> Uma apresentação visual diferenciada, combinando iluminação cênica, globos espelhados e uma estrutura de palco que valoriza o ambiente e cria uma experiência mais imersiva para os convidados.</p>
                 </details>
-                <a class="tier-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20na%20op%C3%A7%C3%A3o%20Plus%20do%20Pacote%2002.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
+                <a class="tier-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20em%20a%20op%C3%A7%C3%A3o%20Plus%20do%20Pacote%2003.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
                   Solicite seu orçamento
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
               </div>
             </article>
-            <article class="tier-card tier-card--premium" data-reveal data-tilt>
+            <article class="tier-card tier-card--premium" data-reveal data-tilt data-deck>
               <figure class="tier-card__media">
                 <picture>
                   <source type="image/webp" srcset="assets/img/pack-02-premium-480.webp 480w, assets/img/pack-02-premium-900.webp 900w" sizes="(min-width: 900px) 30vw, 100vw">
-                  <img src="assets/img/pack-02-premium-900.jpg" srcset="assets/img/pack-02-premium-480.jpg 480w, assets/img/pack-02-premium-900.jpg 900w" sizes="(min-width: 900px) 30vw, 100vw" alt="Opção Premium do Pacote 02: cabine de DJ com TV, moving heads e subwoofers em estrutura simétrica à noite" width="1254" height="1254" loading="lazy" decoding="async">
+                  <img src="assets/img/pack-02-premium-900.jpg" srcset="assets/img/pack-02-premium-480.jpg 480w, assets/img/pack-02-premium-900.jpg 900w" sizes="(min-width: 900px) 30vw, 100vw" alt="Opção Premium do Pacote 03: cabine de DJ com TV, moving heads e subwoofers em estrutura simétrica à noite" width="1254" height="1254" loading="lazy" decoding="async">
                 </picture>
                 <span class="tier-card__tag">Opção 03</span>
               </figure>
@@ -486,7 +485,7 @@
                   </ul>
                   <p class="tier-card__differential"><strong>Diferencial:</strong> Estrutura completa de DJ, som e iluminação montada de forma simétrica em área externa à noite, com jardim ao fundo. Visual sofisticado, imersivo e romântico, indicado para casamentos e outras festas elegantes.</p>
                 </details>
-                <a class="tier-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20na%20op%C3%A7%C3%A3o%20Premium%20do%20Pacote%2002.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
+                <a class="tier-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20em%20a%20op%C3%A7%C3%A3o%20Premium%20do%20Pacote%2003.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
                   Solicite seu orçamento
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
@@ -524,7 +523,7 @@
               <p class="addon-card__index">Adicional 01</p>
               <h4 class="addon-card__title">Equipamento para cerimônia religiosa</h4>
               <p class="addon-card__text">Perfeito para celebrações religiosas. Uma configuração profissional de áudio que oferece clareza e serenidade, garantindo que cada palavra e nota musical sejam ouvidas com perfeição. Potência e qualidade excepcionais para tornar seu evento inesquecível e tocar o coração de todos os presentes.</p>
-              <a class="addon-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20no%20adicional%20de%20equipamento%20para%20cerim%C3%B4nia%20religiosa.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
+              <a class="addon-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20em%20o%20adicional%20de%20equipamento%20para%20cerim%C3%B4nia%20religiosa.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
                 Consultar adicional
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -560,7 +559,7 @@
               <p class="addon-card__index">Adicional 02</p>
               <h4 class="addon-card__title">Iluminação decorativa</h4>
               <p class="addon-card__text">Leve seu evento a um novo nível com uma iluminação espetacular. Efeitos dinâmicos e uma paleta vibrante de cores criam a atmosfera perfeita, seja para uma festa animada ou uma celebração elegante. Tecnologia de ponta para iluminar cada momento com beleza e sofisticação.</p>
-              <a class="addon-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20no%20adicional%20de%20ilumina%C3%A7%C3%A3o%20decorativa.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
+              <a class="addon-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20em%20o%20adicional%20de%20ilumina%C3%A7%C3%A3o%20decorativa.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
                 Consultar adicional
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -592,7 +591,7 @@
               <p class="addon-card__index">Adicional 03</p>
               <h4 class="addon-card__title">Pista de LED Paris</h4>
               <p class="addon-card__text">Piso de vidro com base em aço, revestido de led "infinito". Consulte-nos sobre o tamanho ideal para sua pista de dança.</p>
-              <a class="addon-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20no%20adicional%20de%20pista%20de%20LED%20Paris.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
+              <a class="addon-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20em%20o%20adicional%20de%20pista%20de%20LED%20Paris.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
                 Consultar adicional
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -611,7 +610,7 @@
               <p class="addon-card__index">Adicional 04</p>
               <h4 class="addon-card__title">Painel de LED</h4>
               <p class="addon-card__text">Os painéis são ideais para criar displays criativos, exibir anúncios, imagens, vídeos ou qualquer tipo de conteúdo. Eles têm o potencial de amplificar a experiência do seu evento, oferecendo entretenimento visual e auditiva excepcional. Disponíveis na categoria P3, nossos painéis de LED vêm com sistema integrado de áudio e vídeo.</p>
-              <a class="addon-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20no%20adicional%20de%20painel%20de%20LED.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
+              <a class="addon-card__link" href="https://wa.me/5565984153104?text=Ol%C3%A1%2C%20Jonathan%21%20Tenho%20interesse%20em%20o%20adicional%20de%20painel%20de%20LED.%20Gostaria%20de%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener">
                 Consultar adicional
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -624,97 +623,172 @@
       </div>
     </section>
 
+    <div class="good-vibes" aria-hidden="true">
+      <div class="good-vibes__track">
+        <span>Good vibes <b>✦</b> Good vibes <b>✦</b> Good vibes <b>✦</b></span>
+        <span>Good vibes <b>✦</b> Good vibes <b>✦</b> Good vibes <b>✦</b></span>
+      </div>
+    </div>
+
     <section class="section section--gallery" id="galeria" aria-labelledby="galeria-title">
       <div class="wrap">
         <div class="gallery-head">
           <div>
             <p class="section-label section-label--light" data-reveal><span>04</span> Na pista</p>
-            <h2 class="section-title section-title--light" id="galeria-title" data-reveal>A noite em <em>movimento.</em></h2>
+            <h2 class="section-title section-title--light" id="galeria-title">A noite em <em>movimento.</em></h2>
           </div>
           <a class="gallery-social" href="https://www.instagram.com/jonathansantos_dj/" target="_blank" rel="noopener" data-reveal>
             <span>@jonathansantos_dj</span>
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
-      </div>
 
-      <div class="gallery" aria-label="Fotos de eventos">
-        <div class="gallery__track">
-          <div class="gallery__group">
-            <figure class="gallery__item gallery__item--tall">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-01-900.webp 900w, assets/img/gallery-01-1300.webp 1300w" sizes="(min-width: 900px) 28vw, 78vw">
-                <img src="assets/img/gallery-01-900.jpg" srcset="assets/img/gallery-01-900.jpg 900w, assets/img/gallery-01-1300.jpg 1300w" sizes="(min-width: 900px) 28vw, 78vw" alt="DJ Jonathan Santos em evento" width="1300" height="843" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-02-900.webp 900w, assets/img/gallery-02-1300.webp 1300w" sizes="(min-width: 900px) 24vw, 68vw">
-                <img src="assets/img/gallery-02-900.jpg" srcset="assets/img/gallery-02-900.jpg 900w, assets/img/gallery-02-1300.jpg 1300w" sizes="(min-width: 900px) 24vw, 68vw" alt="Jonathan Santos durante apresentação" width="1300" height="882" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item gallery__item--wide">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-03-900.webp 900w, assets/img/gallery-03-1300.webp 1300w" sizes="(min-width: 900px) 34vw, 84vw">
-                <img src="assets/img/gallery-03-900.jpg" srcset="assets/img/gallery-03-900.jpg 900w, assets/img/gallery-03-1300.jpg 1300w" sizes="(min-width: 900px) 34vw, 84vw" alt="Pista de dança em evento com DJ Jonathan Santos" width="1300" height="885" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item gallery__item--portrait">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-04-720.webp 720w, assets/img/gallery-04-1080.webp 1080w" sizes="(min-width: 900px) 20vw, 56vw">
-                <img src="assets/img/gallery-04-720.jpg" srcset="assets/img/gallery-04-720.jpg 720w, assets/img/gallery-04-1080.jpg 1080w" sizes="(min-width: 900px) 20vw, 56vw" alt="DJ Jonathan Santos em evento" width="1080" height="2340" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-05-720.webp 720w, assets/img/gallery-05-1080.webp 1080w" sizes="(min-width: 900px) 22vw, 72vw">
-                <img src="assets/img/gallery-05-720.jpg" srcset="assets/img/gallery-05-720.jpg 720w, assets/img/gallery-05-1080.jpg 1080w" sizes="(min-width: 900px) 22vw, 72vw" alt="Público durante evento com DJ Jonathan Santos" width="1080" height="1350" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-06-720.webp 720w, assets/img/gallery-06-1080.webp 1080w" sizes="(min-width: 900px) 15vw, 44vw">
-                <img src="assets/img/gallery-06-720.jpg" srcset="assets/img/gallery-06-720.jpg 720w, assets/img/gallery-06-1080.jpg 1080w" sizes="(min-width: 900px) 15vw, 44vw" alt="Detalhe de evento com DJ Jonathan Santos" width="1080" height="1350" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-          </div>
-          <div class="gallery__group" aria-hidden="true">
-            <figure class="gallery__item gallery__item--tall">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-01-900.webp 900w, assets/img/gallery-01-1300.webp 1300w" sizes="(min-width: 900px) 28vw, 78vw">
-                <img src="assets/img/gallery-01-900.jpg" alt="" width="1300" height="843" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-02-900.webp 900w, assets/img/gallery-02-1300.webp 1300w" sizes="(min-width: 900px) 24vw, 68vw">
-                <img src="assets/img/gallery-02-900.jpg" alt="" width="1300" height="882" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item gallery__item--wide">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-03-900.webp 900w, assets/img/gallery-03-1300.webp 1300w" sizes="(min-width: 900px) 34vw, 84vw">
-                <img src="assets/img/gallery-03-900.jpg" alt="" width="1300" height="885" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item gallery__item--portrait">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-04-720.webp 720w, assets/img/gallery-04-1080.webp 1080w" sizes="(min-width: 900px) 20vw, 56vw">
-                <img src="assets/img/gallery-04-720.jpg" alt="" width="1080" height="2340" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-05-720.webp 720w, assets/img/gallery-05-1080.webp 1080w" sizes="(min-width: 900px) 22vw, 72vw">
-                <img src="assets/img/gallery-05-720.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <figure class="gallery__item">
-              <picture>
-                <source type="image/webp" srcset="assets/img/gallery-06-720.webp 720w, assets/img/gallery-06-1080.webp 1080w" sizes="(min-width: 900px) 15vw, 44vw">
-                <img src="assets/img/gallery-06-720.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
-              </picture>
-            </figure>
+        <div class="photo-wall" aria-label="Fotos reais de eventos com DJ Jonathan Santos">
+          <div class="photo-wall__stage">
+          <figure class="instant-photo" data-reveal style="--photo-index: 1;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-01-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-01-900.jpg" srcset="assets/img/social-01-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 2;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-02-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-02-900.jpg" srcset="assets/img/social-02-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 3;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-03-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-03-900.jpg" srcset="assets/img/social-03-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 4;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-04-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-04-900.jpg" srcset="assets/img/social-04-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 5;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-05-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-05-900.jpg" srcset="assets/img/social-05-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 6;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-06-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-06-900.jpg" srcset="assets/img/social-06-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 7;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-07-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-07-900.jpg" srcset="assets/img/social-07-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 8;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-08-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-08-900.jpg" srcset="assets/img/social-08-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 9;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-09-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-09-900.jpg" srcset="assets/img/social-09-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 10;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-10-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-10-900.jpg" srcset="assets/img/social-10-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 11;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-11-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-11-900.jpg" srcset="assets/img/social-11-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 12;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-12-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-12-900.jpg" srcset="assets/img/social-12-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 13;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-13-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-13-900.jpg" srcset="assets/img/social-13-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 14;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-14-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-14-900.jpg" srcset="assets/img/social-14-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 15;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-15-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-15-900.jpg" srcset="assets/img/social-15-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 16;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-16-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-16-900.jpg" srcset="assets/img/social-16-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 17;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-17-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-17-900.jpg" srcset="assets/img/social-17-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 18;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-18-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-18-900.jpg" srcset="assets/img/social-18-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 19;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-19-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-19-900.jpg" srcset="assets/img/social-19-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 20;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-20-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-20-900.jpg" srcset="assets/img/social-20-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 21;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-21-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-21-900.jpg" srcset="assets/img/social-21-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 22;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-22-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-22-900.jpg" srcset="assets/img/social-22-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 23;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-23-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-23-900.jpg" srcset="assets/img/social-23-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="instant-photo" data-reveal style="--photo-index: 24;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/social-24-900.webp 900w" sizes="(min-width: 900px) 20vw, 42vw">
+              <img src="assets/img/social-24-900.jpg" srcset="assets/img/social-24-900.jpg 900w" sizes="(min-width: 900px) 20vw, 42vw" alt="Registro fotográfico de evento com DJ Jonathan Santos" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </figure>
           </div>
         </div>
       </div>
@@ -789,10 +863,10 @@
                 <select id="pacote" name="pacote">
                   <option value="Ainda não sei" selected>Ainda não sei</option>
                   <option value="Pacote 01">Pacote 01</option>
-                  <option value="Pacote 02 — Básico">Pacote 02 — Básico</option>
-                  <option value="Pacote 02 — Plus">Pacote 02 — Plus</option>
-                  <option value="Pacote 02 — Premium">Pacote 02 — Premium</option>
-                  <option value="Pacote 03 — Bandas ao vivo">Pacote 03 — Bandas ao vivo</option>
+                  <option value="Pacote 03 — Básico">Pacote 03 — Básico</option>
+                  <option value="Pacote 03 — Plus">Pacote 03 — Plus</option>
+                  <option value="Pacote 03 — Premium">Pacote 03 — Premium</option>
+                  <option value="Pacote 02 — Bandas ao vivo">Pacote 02 — Bandas ao vivo</option>
                   <option value="Adicionais">Adicionais</option>
                 </select>
               </div>
@@ -855,6 +929,6 @@
     <span>Falar no WhatsApp</span>
   </a>
 
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
