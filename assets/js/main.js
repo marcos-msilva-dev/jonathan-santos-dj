@@ -302,6 +302,64 @@
   }
 
   /* ----------------------------------------------------------
+     Adicionais — troca de fotos (toque, clique e hover)
+     ---------------------------------------------------------- */
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  $$('[data-addon-gallery]').forEach((card) => {
+    const photos = $$('.addon-card__photo', card);
+    const counter = $('.addon-card__counter', card);
+    const next = $('.addon-card__next', card);
+    if (photos.length < 2) return;
+
+    let current = 0;
+    let hovering = false;
+
+    const show = (index) => {
+      const active = ((index % photos.length) + photos.length) % photos.length;
+      photos.forEach((photo, i) => photo.classList.toggle('is-active', i === active));
+      if (counter) counter.textContent = `${active + 1} / ${photos.length}`;
+    };
+
+    if (next) {
+      next.addEventListener('click', (event) => {
+        event.stopPropagation();
+        current = (current + 1) % photos.length;
+        show(hovering ? current + 1 : current);
+      });
+    }
+
+    const media = $('.addon-card__media', card);
+    if (media && canHover) {
+      media.addEventListener('pointerenter', () => {
+        hovering = true;
+        show(current + 1);
+      });
+      media.addEventListener('pointerleave', () => {
+        hovering = false;
+        show(current);
+      });
+    }
+
+    if (media) {
+      let touchX = null;
+      media.addEventListener('touchstart', (event) => {
+        if (event.target.closest('.addon-card__next')) return;
+        touchX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      media.addEventListener('touchend', (event) => {
+        if (touchX === null) return;
+        const dx = event.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) {
+          current = (current + (dx < 0 ? 1 : photos.length - 1)) % photos.length;
+          show(current);
+        }
+      }, { passive: true });
+    }
+  });
+
+  /* ----------------------------------------------------------
      Formulário — encaminha para o WhatsApp
      ---------------------------------------------------------- */
   const form = $('#contact-form');

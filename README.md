@@ -1,6 +1,6 @@
 # DJ Jonathan Santos — site institucional
 
-Protótipo de alta fidelidade, mobile-first, para apresentação ao cliente. O site reúne a identidade real do DJ Jonathan Santos, sua trajetória, diferenciais e os dois primeiros pacotes de serviço descritos no material fornecido.
+Protótipo de alta fidelidade, mobile-first, para apresentação ao cliente. O site reúne a identidade real do DJ Jonathan Santos, sua trajetória, diferenciais, pacotes e adicionais descritos no material fornecido.
 
 ## Status
 
@@ -13,17 +13,24 @@ Protótipo de alta fidelidade, mobile-first, para apresentação ao cliente. O s
 
 - **Bio, trajetória e redes sociais**
   `TRABALHOS EM WORD/Trabalho pronto OFICIAL/PRESS KIT - DJ JONATHAN SANTOS.docx`
-- **Pacotes 01 e 02**
-  `TRABALHOS EM WORD/Backups/backup black 11-05 - LINK INSERIDO.docx`
+- **Pacotes e adicionais**
+  `TRABALHOS EM WORD/Trabalho pronto OFICIAL/Pacotes adicionais - DJ Jnathan Santos.pdf`
+  `TRABALHOS EM WORD/Jonathan DJ imagens/Equipamentos/atual/` (composições e fotos reais)
+  Descrições de Básico, Plus e Premium fornecidas pelo cliente.
 - **Imagens**
   `TRABALHOS EM WORD/Jonathan DJ imagens/`
 
-### Pacotes publicados
+### Pacotes e adicionais publicados
 
-1. **Som + DJ** — 2 caixas acústicas, 1 mesa de som e 1 microfone; ambientes pequenos e médios; música ambiente ou festa discreta; 6 horas; sem iluminação de pista.
-2. **Som + Iluminação + DJ** — 4 caixas acústicas profissionais, 1 mesa de som e 1 microfone; 2 moving heads beam 5R em duas torres, 2 bolas maluca LED, 2 lasers, 1 máquina de fumaça e curtinha LED; torres de 2 m; 220 V; ambientes pequenos e médios; baladas, coquetéis, jantares e aniversários; 6 horas.
+1. **Pacote 01** — estrutura com DJ profissional e som de qualidade: caixas de 15 polegadas + subwoofers, mesa de som, microfone e bancada personalizada; ideal para festas, aniversários e eventos sociais.
+2. **Pacote 02 — com até 3 opções**:
+   - **Básico** — estrutura moderna e compacta com 2 caixas em tripés, 2 torres de iluminação, 2 Moving Head, mesa controladora, notebook e estrutura de DJ em tecido preto.
+   - **Plus** — 2 caixas, 2 subwoofers, palco em pórtico preto, 2 Moving Head, 2 painéis LED, 2 globos espelhados, iluminação decorativa e cabine estofada.
+   - **Premium** — cabine com TV integrada, treliças com moving heads e LED azul, pergolado com 4 moving heads, caixas sobre subwoofers e colunas com iluminação roxa.
+3. **Pacote 03** — estrutura completa para bandas ao vivo: sonorização de alta potência, backline completo, box truss com iluminação profissional, máquinas de fumaça e painel de LED.
+4. **Adicionais** — equipamento para cerimônia religiosa (disponível para alugar), iluminação decorativa, pista de LED Paris e painel de LED P3.
 
-Os pacotes 03/04 e os pacotes adicionais de equipamentos do arquivo `Pacotes adicionais - DJ Jnathan Santos.docx` **não foram publicados**, conforme o escopo definido.
+Nenhum preço é publicado: valores e disponibilidade ficam sempre **sob consulta** via WhatsApp.
 
 ## Imagens
 
@@ -47,13 +54,7 @@ README.md
 
 ## Como visualizar
 
-Na pasta do projeto:
-
-```bash
-python -m http.server 4173 --bind 127.0.0.1
-```
-
-Acesse `http://127.0.0.1:4173/`.
+Abra a pasta do projeto no VS Code e use **Go Live** (Live Server). Como alternativa, é possível servir a pasta com qualquer servidor estático.
 
 ## Direção de arte e implementação
 
@@ -71,6 +72,7 @@ Acesse `http://127.0.0.1:4173/`.
 
 - Testes em 360, 390, 768, 1024 e 1440 px: sem overflow horizontal, sem texto cortado e sem imagens quebradas.
 - Menu móvel, âncoras, foco, formulário, validação, `min` da data e URL do WhatsApp testados.
+- Pacotes: acordeão de composição (`<details>`), troca de fotos dos adicionais (botão/toque/hover) e animações de entrada testados.
 - Lighthouse:
   - Mobile: Performance **99**, Accessibility **100**, Best Practices **100**, SEO **100**
   - Desktop: Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**
