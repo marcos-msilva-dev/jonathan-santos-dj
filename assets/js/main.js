@@ -298,18 +298,20 @@
         const direction = directions[index % directions.length];
         const startX = direction * (window.innerWidth * 1.05 + (index % 3) * 32);
         const startY = ((index % 3) - 1) * window.innerHeight * 0.34;
-        const finalX = ((index % 5) - 2) * (mobile ? 2 : 5);
-        const finalY = (((index * 3) % 5) - 2) * (mobile ? 2 : 4);
+        const finalX = ((index * 37) % 9 - 4) * (mobile ? 11 : 38);
+        const finalY = ((index * 23) % 9 - 4) * (mobile ? 18 : 32);
         const startRotation = startAngles[index % startAngles.length];
-        const finalRotation = ((index % 5) - 2) * (mobile ? 0.6 : 1.2);
+        const finalRotation = ((index * 17) % 15 - 7) * (mobile ? 0.85 : 1.15);
+        const finalScale = 0.91 + ((index * 13) % 8) * 0.012;
         const x = startX + (finalX - startX) * ease;
         const y = startY + (finalY - startY) * ease;
         const rotation = startRotation + (finalRotation - startRotation) * ease;
+        const scale = 0.78 + (finalScale - 0.78) * ease;
 
         photo.style.zIndex = `${index + 1}`;
         photo.style.opacity = `${ease}`;
         photo.style.transform =
-          `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), 0) rotate(${rotation}deg) scale(${0.78 + ease * 0.22})`;
+          `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), 0) rotate(${rotation}deg) scale(${scale})`;
       });
     };
 
@@ -324,7 +326,10 @@
       stackPhotos.forEach((photo, index) => {
         photo.style.opacity = '1';
         photo.style.zIndex = `${index + 1}`;
-        photo.style.transform = `translate3d(calc(-50% + ${(index % 5) - 2}px), calc(-50% + ${((index * 3) % 5) - 2}px), 0) rotate(${((index % 5) - 2) * 0.7}deg)`;
+        const x = ((index * 37) % 9 - 4) * 8;
+        const y = ((index * 23) % 9 - 4) * 10;
+        const rotation = ((index * 17) % 15 - 7) * 0.8;
+        photo.style.transform = `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), 0) rotate(${rotation}deg) scale(.96)`;
       });
     } else {
       window.addEventListener('scroll', requestStackRender, { passive: true });
