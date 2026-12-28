@@ -397,6 +397,23 @@
     compactQuery.addEventListener?.('change', syncPackDetails);
   }
 
+  /* Mantém as três opções do Pacote 03 com a mesma altura no mobile. */
+  const tierCards = $$('.pack-tier__grid .tier-card');
+  if (tierCards.length) {
+    const equalizeTierCards = () => {
+      tierCards.forEach((card) => {
+        card.style.minHeight = '';
+      });
+      if (window.innerWidth >= 900) return;
+      const height = Math.max(...tierCards.map((card) => card.getBoundingClientRect().height));
+      tierCards.forEach((card) => {
+        card.style.minHeight = `${Math.ceil(height)}px`;
+      });
+    };
+    equalizeTierCards();
+    window.addEventListener('resize', equalizeTierCards, { passive: true });
+  }
+
   $$('[data-addon-gallery]').forEach((card) => {
     const photos = $$('.addon-card__photo', card);
     const counter = $('.addon-card__counter', card);
@@ -449,6 +466,69 @@
       }, { passive: true });
     }
   });
+
+  /* Imagens — abrir em tela cheia */
+  const zoomImages = $$('#pacotes img, .photo-wall img');
+  if (zoomImages.length) {
+    const lightbox = document.createElement('div');
+    lightbox.className = 'image-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Imagem ampliada');
+    lightbox.innerHTML = `
+      <button class="image-lightbox__close" type="button" aria-label="Fechar imagem ampliada">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <figure class="image-lightbox__figure">
+        <img class="image-lightbox__image" alt="">
+      </figure>`;
+    body.append(lightbox);
+
+    const lightboxImage = $('.image-lightbox__image', lightbox);
+    const closeButton = $('.image-lightbox__close', lightbox);
+    let lastFocused = null;
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      body.classList.remove('lightbox-open');
+      if (lastFocused) lastFocused.focus({ preventScroll: true });
+    };
+
+    const openLightbox = (image) => {
+      lastFocused = image;
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      body.classList.add('lightbox-open');
+      closeButton.focus({ preventScroll: true });
+    };
+
+    zoomImages.forEach((image) => {
+      image.setAttribute('tabindex', '0');
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-label', 'Abrir imagem em tela cheia');
+      image.addEventListener('click', () => openLightbox(image));
+      image.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        openLightbox(image);
+      });
+    });
+
+    closeButton.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  }
 
   /* ----------------------------------------------------------
      Formulário — encaminha para o WhatsApp

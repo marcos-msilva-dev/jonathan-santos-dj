@@ -1284,6 +1284,7 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  cursor: zoom-in;
   transition: transform 1s var(--ease);
 }
 
@@ -1328,6 +1329,13 @@ section[id] {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.pack-card__index,
+.pack-card__badge,
+.tier-card__tag,
+.addon-card__badge {
+  display: none;
 }
 
 .pack-card--dark .pack-card__badge {
@@ -1663,6 +1671,40 @@ section[id] {
   transform: translate(2px, -2px);
 }
 
+/* O Plus fica entre o Básico e o Premium, com destaque intermediário. */
+
+.pack-tier__grid .tier-card:nth-child(2) {
+  --card-accent: #c1a26b;
+  border-color: rgba(10, 10, 11, 0.32);
+  box-shadow: 0 24px 58px rgba(10, 10, 11, 0.14);
+}
+
+@media (min-width: 900px) {
+  .pack-tier__grid {
+    align-items: stretch;
+  }
+
+  .pack-tier__grid .tier-card {
+    height: 100%;
+  }
+
+  .pack-tier__grid .tier-card:nth-child(1) {
+    order: 1;
+  }
+
+  .pack-tier__grid .tier-card--premium {
+    position: relative;
+    order: 2;
+    top: -18px;
+  }
+
+  .pack-tier__grid .tier-card:nth-child(2) {
+    order: 3;
+    position: relative;
+    top: 0;
+  }
+}
+
 /* Opção Premium — identidade azul / violeta / dourado */
 
 .tier-card--premium {
@@ -1894,6 +1936,69 @@ section[id] {
   line-height: 1.7;
   letter-spacing: 0.04em;
   color: var(--muted-ink);
+}
+
+/* Visualizador de imagens */
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 10, 11, 0.94);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+}
+
+.image-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.image-lightbox__figure {
+  display: grid;
+  max-width: min(94vw, 1200px);
+  max-height: 92vh;
+  margin: 0;
+}
+
+.image-lightbox__image {
+  display: block;
+  width: auto;
+  max-width: 94vw;
+  height: auto;
+  max-height: 86vh;
+  object-fit: contain;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+}
+
+.image-lightbox__close {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(241, 236, 227, 0.35);
+  border-radius: 50%;
+  background: rgba(10, 10, 11, 0.7);
+  color: var(--bone);
+  cursor: pointer;
+}
+
+.image-lightbox__close svg {
+  width: 18px;
+  height: 18px;
 }
 
 @media (min-width: 600px) {
@@ -3298,6 +3403,16 @@ section[id] {
     min-height: 52px;
     padding: 0 17px 0 14px;
     font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .pack-card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tier-card__media {
+    aspect-ratio: 1 / 1;
   }
 }
 
